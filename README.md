@@ -53,3 +53,14 @@ to 26.1 — `mc-common` and `core` do not change, only the build script and a ne
 
 Engine and design: [Your name]. Built on Fabric Loader 0.18.1 / Fabric API
 0.139.5+1.21.11, Loom 1.14.
+
+
+## Showcase
+
+UI mock'ları (8 ekran × 3 tema):
+
+![LokiVR showcase](docs/gallery/LokiVR-showcase.png)
+
+Tek tek: `docs/gallery/showcase_<ekran>_<tema>.png`
+— ekranlar: quest, insert, settings, tablet, backrooms, minigames, friends, photos
+— temalar: monochrome, horizon, amber
