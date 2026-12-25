@@ -1,0 +1,65 @@
+plugins {
+    id 'fabric-loom'
+    
+}
+
+// ---------------------------------------------------------------------------
+// RELEASE MODULE for Minecraft 1.21.11
+// Produces ONE jar: lokivr-<ver>+1.21.11.jar  (core + mc-common + v12111 adapter)
+// ---------------------------------------------------------------------------
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    mappings "net.fabricmc:yarn:${rootProject.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+
+    // Source-set sharing: compile the common sources here so mixins are
+    // remapped against THIS version's mappings. This is the "Stonecutter-lite"
+    // approach: one shared source dir, one adapter dir, per-version jar.
+    implementation project(':core')
+
+    modCompileOnly project(':mc-common')
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/lokivr.accesswidener')
+    mixin {
+        // mixins live in the shared source set; tell Loom where to find the refmap
+        defaultRefmapName = 'lokivr.refmap.json'
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir rootProject.file('mc-common/src/main/java')
+        }
+        resources {
+            srcDir rootProject.file('mc-common/src/main/resources')
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// NOTE ON BUNDLING
+// `implementation project(':core')` already puts the core classes on the runtime
+// classpath, and Loom's remapJar packages the whole runtime classpath into the
+// mod jar. So we do NOT need a shadow plugin (one less plugin version to break).
+// The `build` task is what produces the shippable jar.
+// ---------------------------------------------------------------------------
+jar {
+    archiveBaseName = 'lokivr'
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE_lokivr' } }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version_range', rootProject.minecraft_version_range
+    filesMatching('fabric.mod.json') {
+        expand(
+            'version': project.version,
+            'minecraft_version_range': rootProject.minecraft_version_range,
+            'loader_version': rootProject.loader_version
+        )
+    }
+}

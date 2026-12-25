@@ -1,0 +1,29 @@
+pluginManagement {
+    repositories {
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'lokivr'
+
+// ---------------------------------------------------------------------------
+// Multi-version / single-jar layout
+//
+//   core       -> pure Java, ZERO Minecraft imports (config, tracking math,
+//                 physics, themes, minigames, social graph, backrooms gen, net).
+//                 Compiled once, shipped inside every version jar.
+//   mc-common  -> Minecraft-facing code shared by all supported MC versions.
+//                 Contains the keybindings, screens, mixins and the
+//                 VersionAdapter *lookup*; it never touches a renamed symbol.
+//   mc-<ver>   -> thin adapter module per Minecraft version. Only these get
+//                 recompiled when Minecraft changes. Exactly one adapter is
+//                 bundled into the release jar (see build.gradle shadowJar).
+// ---------------------------------------------------------------------------
+include 'core'
+include 'mc-common'
+include 'mc-1.21.11'
+if (providers.gradleProperty('adapter_12110_enabled').getOrElse('true') == 'true') {
+    include 'mc-1.21.10'
+}

@@ -1,0 +1,12 @@
+plugins {
+    id 'java-library'
+}
+
+// Pure-Java engine. NO Minecraft dependency on purpose:
+// it can be unit-tested with plain JUnit and reused by a future client/server split.
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test { useJUnitPlatform() }

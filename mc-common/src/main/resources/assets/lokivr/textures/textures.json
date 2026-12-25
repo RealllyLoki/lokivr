@@ -1,0 +1,245 @@
+{
+  "generated_by": "tools/gen_textures.py",
+  "themes": [
+    "monochrome",
+    "horizon",
+    "amber"
+  ],
+  "files": {
+    "textures/gui/panel_monochrome.png": {
+      "w": 256,
+      "h": 180,
+      "generated": true
+    },
+    "textures/gui/tile_monochrome.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/gui/vr_badge_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/tablet_monochrome.png": {
+      "w": 256,
+      "h": 160,
+      "generated": true
+    },
+    "textures/gui/icon_youtube_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_google_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_mc_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_tennis_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_boxing_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_photo_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_friends_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_theme_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_settings_monochrome.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/panel_horizon.png": {
+      "w": 256,
+      "h": 180,
+      "generated": true
+    },
+    "textures/gui/tile_horizon.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/gui/vr_badge_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/tablet_horizon.png": {
+      "w": 256,
+      "h": 160,
+      "generated": true
+    },
+    "textures/gui/icon_youtube_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_google_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_mc_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_tennis_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_boxing_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_photo_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_friends_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_theme_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_settings_horizon.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/panel_amber.png": {
+      "w": 256,
+      "h": 180,
+      "generated": true
+    },
+    "textures/gui/tile_amber.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/gui/vr_badge_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/tablet_amber.png": {
+      "w": 256,
+      "h": 160,
+      "generated": true
+    },
+    "textures/gui/icon_youtube_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_google_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_mc_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_tennis_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_boxing_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_photo_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_friends_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_theme_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/icon_settings_amber.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "textures/gui/mirror_frame.png": {
+      "w": 64,
+      "h": 96,
+      "generated": true
+    },
+    "textures/gui/skeleton_joint.png": {
+      "w": 8,
+      "h": 8,
+      "generated": true
+    },
+    "textures/gui/skeleton_bone.png": {
+      "w": 16,
+      "h": 4,
+      "generated": true
+    },
+    "textures/block/backrooms_wall.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/block/backrooms_floor.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/entity/chaser.png": {
+      "w": 64,
+      "h": 64,
+      "generated": true
+    },
+    "textures/item/vr_badge.png": {
+      "w": 32,
+      "h": 32,
+      "generated": true
+    },
+    "icon.png": {
+      "w": 512,
+      "h": 512,
+      "generated": true
+    }
+  }
+}

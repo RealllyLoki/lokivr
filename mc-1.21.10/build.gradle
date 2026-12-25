@@ -1,0 +1,42 @@
+plugins {
+    id 'fabric-loom'
+}
+
+// ---------------------------------------------------------------------------
+// ADAPTER MODULE for Minecraft 1.21.10
+// Only the classes under dev.lokivr.mc.v12110 are compiled here.
+// Build with:  ./gradlew :mc-1.21.10:build   (after bumping the props below)
+// ---------------------------------------------------------------------------
+def mcVer = '1.21.10'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVer}"
+    mappings "net.fabricmc:yarn:${mcVer}+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.138.4+1.21.10"
+
+    implementation project(':core')
+    modCompileOnly project(':mc-common')
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/lokivr.accesswidener')
+}
+
+sourceSets {
+    main {
+        java { srcDir rootProject.file('mc-common/src/main/java') }
+        resources { srcDir rootProject.file('mc-common/src/main/resources') }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand(
+            'version': "${rootProject.mod_version}+${mcVer}",
+            'minecraft_version_range': ">=${mcVer} <${rootProject.minecraft_version}",
+            'loader_version': rootProject.loader_version
+        )
+    }
+}

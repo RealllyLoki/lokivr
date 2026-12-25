@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "lokivr",
+  "version": "${version}",
+  "name": "LokiVR",
+  "description": "VR-style body/hand tracking, Meta-Quest-like shell, grab & throw, Gorilla-Tag movement, Backrooms chase mode, friends, photos and 3 themes (Monochrome, Horizon Glass, Backrooms Amber) for Minecraft.",
+  "authors": [
+    "[Your name]"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/lokivr",
+    "sources": "https://github.com/RealllyLoki/lokivr",
+    "issues": "https://github.com/RealllyLoki/lokivr/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/lokivr/icon.png",
+
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "dev.lokivr.mc.LokiVrMod"
+    ],
+    "client": [
+      "dev.lokivr.mc.LokiVrClient"
+    ]
+  },
+
+  "mixins": [
+    {
+      "config": "lokivr.mixins.json",
+      "environment": "client"
+    }
+  ],
+
+  "accessWidener": "lokivr.accesswidener",
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=21"
+  },
+
+  "suggests": {
+    "modmenu": "*"
+  },
+
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/lokivr"
+      }
+    },
+    "loki:multi_version": {
+      "note": "One source tree, one jar per Minecraft version. See docs/ARCHITECTURE.md section 1.",
+      "adapters": [
+        "dev.lokivr.mc.v12111.LokiAdapter12111",
+        "dev.lokivr.mc.v12110.LokiAdapter12110"
+      ]
+    }
+  }
+}

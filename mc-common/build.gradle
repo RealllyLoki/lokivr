@@ -1,0 +1,30 @@
+plugins {
+    id 'fabric-loom'
+}
+
+// Minecraft-facing code shared by ALL supported MC versions.
+// Rule: mc-common must only reference symbols that exist in every supported
+// version (1.21.10 and 1.21.11 today). Anything that changed between them lives
+// behind dev.lokivr.api.VersionAdapter and is implemented in mc-<ver>.
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    mappings "net.fabricmc:yarn:${rootProject.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
+
+    api project(':core')
+}
+
+// Adapter modules are added as *compile-only* on mc-common so it can see the
+// SPI, but the concrete adapter is only packaged by the release module.
+dependencies {
+    compileOnly project(':mc-1.21.11')
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/lokivr.accesswidener')
+}
+
+jar {
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE_lokivr' } }
+}

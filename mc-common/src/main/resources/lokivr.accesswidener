@@ -1,0 +1,7 @@
+accessWidener v2 named
+
+# Only what we genuinely cannot reach otherwise. Everything else uses public API.
+# Framebuffer id for the photo capture (GameRendererMixin -> LokiCapture).
+accessible field net/minecraft/client/gl/Framebuffer fbo I
+accessible field net/minecraft/client/gl/Framebuffer textureWidth I
+accessible field net/minecraft/client/gl/Framebuffer textureHeight I
